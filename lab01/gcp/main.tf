@@ -1,5 +1,5 @@
 resource "google_compute_network" "this" {
-  name                    = "gk-lab-01-vpc"
+  name                    = "vpc-gk-lab-01"
   auto_create_subnetworks = false
 
   routing_mode = "REGIONAL"
