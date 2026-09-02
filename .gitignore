@@ -30,3 +30,5 @@ terraform.rc
 
 .DS_Store
 Thumbs.db
+*.md
+*.txt
