@@ -8,7 +8,7 @@ resource "aws_subnet" "public_a" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "subnet-public-a-gk-lab-a"
+    Name = "subnet-public-1a-gk-lab-04"
   }
 }
 
