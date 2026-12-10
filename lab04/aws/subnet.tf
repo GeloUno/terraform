@@ -43,6 +43,6 @@ resource "aws_subnet" "private_b" {
   availability_zone = "eu-west-1b"
 
   tags = {
-    Name = "subnet-private-1b-gk-lab-1b"
+    Name = "subnet-private-1b-gk-lab-04"
   }
 }
