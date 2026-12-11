@@ -49,12 +49,12 @@ resource "azurerm_subnet_route_table_association" "web" {
 
 resource "azurerm_subnet_route_table_association" "app" {
   subnet_id      = azurerm_subnet.app.id
-  route_table_id = azurerm_route_table.app.id
+  route_table_id = azurerm_route.internet_access.id
 }
 
 resource "azurerm_subnet_route_table_association" "db" {
   subnet_id      = azurerm_subnet.db.id
-  route_table_id = azurerm_route_table.db.id
+  route_table_id = azurerm_route.internet_deny.id
 }
 
 
