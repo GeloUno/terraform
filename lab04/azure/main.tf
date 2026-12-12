@@ -1,4 +1,4 @@
 resource "azurerm_resource_group" "this" {
-  name     = "rg-gk-lab-04"
+  name     = "rg-${local.lab_prefix}-${local.lab_number}"
   location = "Poland Central"
 }
