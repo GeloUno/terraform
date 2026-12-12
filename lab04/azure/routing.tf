@@ -1,17 +1,17 @@
 resource "azurerm_route_table" "web" {
-  name                = "rt-web-${local.name_prefix}"
+  name                = "rt-web-${local.full_prefix}"
   location            = azurerm_resource_group.this.location
   resource_group_name = azurerm_resource_group.this.name
 }
 
 resource "azurerm_route_table" "app" {
-  name                = "rt-app-${local.name_prefix}"
+  name                = "rt-app-${local.full_prefix}"
   location            = azurerm_resource_group.this.location
   resource_group_name = azurerm_resource_group.this.name
 }
 
 resource "azurerm_route_table" "db" {
-  name                = "rt-db-${local.name_prefix}"
+  name                = "rt-db-${local.full_prefix}"
   location            = azurerm_resource_group.this.location
   resource_group_name = azurerm_resource_group.this.name
 
