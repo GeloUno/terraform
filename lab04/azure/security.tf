@@ -1,17 +1,17 @@
 resource "azurerm_network_security_group" "web" {
-  name                = "nsg-web-${local.lab_prefix}-${local.lab_number}"
+  name                = "nsg-web-${local.name_prefix}"
   location            = azurerm_resource_group.this.location
   resource_group_name = azurerm_resource_group.this.name
 }
 
 resource "azurerm_network_security_group" "app" {
-  name                = "nsg-app-${local.lab_prefix}-${local.lab_number}"
+  name                = "nsg-app-${local.name_prefix}"
   location            = azurerm_resource_group.this.location
   resource_group_name = azurerm_resource_group.this.name
 }
 
 resource "azurerm_network_security_rule" "web_ssh" {
-  name                        = "nsr-web-ssh-allow-${local.lab_prefix}-${local.lab_number}"
+  name                        = "nsr-web-ssh-allow-${local.name_prefix}"
   priority                    = 100
   direction                   = "Inbound"
   access                      = "Allow"
@@ -25,7 +25,7 @@ resource "azurerm_network_security_rule" "web_ssh" {
 }
 
 resource "azurerm_network_security_rule" "app_ssh" {
-  name                        = "nsr-app-ssh-allow-${local.lab_prefix}-${local.lab_number}"
+  name                        = "nsr-app-ssh-allow-${local.name_prefix}"
   priority                    = 100
   direction                   = "Inbound"
   access                      = "Allow"
@@ -40,7 +40,7 @@ resource "azurerm_network_security_rule" "app_ssh" {
 }
 
 resource "azurerm_network_security_rule" "ssh_app_deny" {
-  name                        = "nsr-app-ssh-deny-${local.lab_prefix}-${local.lab_number}"
+  name                        = "nsr-app-ssh-deny-${local.name_prefix}"
   priority                    = 200
   direction                   = "Inbound"
   access                      = "Deny"
@@ -53,7 +53,7 @@ resource "azurerm_network_security_rule" "ssh_app_deny" {
   network_security_group_name = azurerm_network_security_group.app.name
 }
 resource "azurerm_network_security_rule" "ssh_web_deny" {
-  name                        = "nsr-web-ssh-deny-${local.lab_prefix}-${local.lab_number}"
+  name                        = "nsr-web-ssh-deny-${local.name_prefix}"
   priority                    = 200
   direction                   = "Inbound"
   access                      = "Deny"
