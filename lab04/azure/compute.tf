@@ -2,7 +2,7 @@ resource "azurerm_linux_virtual_machine" "web" {
   name                            = "lvm-web-${local.full_prefix}"
   location                        = azurerm_resource_group.this.location
   resource_group_name             = azurerm_resource_group.this.name
-  size                            = "Standard_B1s"
+  size                            = "Standard_B2ts_v2"
   admin_username                  = "azureuser"
   disable_password_authentication = true
   network_interface_ids           = [azurerm_network_interface.web.id]
@@ -15,7 +15,7 @@ resource "azurerm_linux_virtual_machine" "web" {
   os_disk {
     name                 = "osdisk-web-${local.full_prefix}"
     caching              = "ReadWrite"
-    storage_account_type = "Standard_LRS"
+    storage_account_type = "StandardSSD_LRS"
   }
 
   source_image_reference {
@@ -30,7 +30,7 @@ resource "azurerm_linux_virtual_machine" "app" {
   name                            = "lvm-app-${local.full_prefix}"
   location                        = azurerm_resource_group.this.location
   resource_group_name             = azurerm_resource_group.this.name
-  size                            = "Standard_B1s"
+  size                            = "Standard_B2ts_v2"
   admin_username                  = "azureuser"
   disable_password_authentication = true
   network_interface_ids           = [azurerm_network_interface.app.id]
@@ -43,7 +43,7 @@ resource "azurerm_linux_virtual_machine" "app" {
   os_disk {
     name                 = "osdisk-app-${local.full_prefix}"
     caching              = "ReadWrite"
-    storage_account_type = "Standard_LRS"
+    storage_account_type = "StandardSSD_LRS"
   }
 
   source_image_reference {
