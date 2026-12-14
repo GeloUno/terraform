@@ -2,7 +2,7 @@ resource "azurerm_linux_virtual_machine" "web" {
   name                            = "lvm-web-${local.full_prefix}"
   location                        = azurerm_resource_group.this.location
   resource_group_name             = azurerm_resource_group.this.name
-  size                            = "Standard_B2ts_v2"
+  size                            = "Standard_D2als_v6"
   admin_username                  = "azureuser"
   disable_password_authentication = true
   network_interface_ids           = [azurerm_network_interface.web.id]
@@ -30,7 +30,7 @@ resource "azurerm_linux_virtual_machine" "app" {
   name                            = "lvm-app-${local.full_prefix}"
   location                        = azurerm_resource_group.this.location
   resource_group_name             = azurerm_resource_group.this.name
-  size                            = "Standard_B2ts_v2"
+  size                            = "Standard_D2als_v6"
   admin_username                  = "azureuser"
   disable_password_authentication = true
   network_interface_ids           = [azurerm_network_interface.app.id]
