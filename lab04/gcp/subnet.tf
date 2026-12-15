@@ -18,4 +18,5 @@ resource "google_compute_subnetwork" "db" {
   region                   = local.region
   network                  = google_compute_network.this.id
   private_ip_google_access = false
+
 }
