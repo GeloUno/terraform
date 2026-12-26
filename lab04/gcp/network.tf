@@ -3,4 +3,6 @@ resource "google_compute_network" "this" {
   auto_create_subnetworks = false
 
   routing_mode = "REGIONAL"
+
+
 }
